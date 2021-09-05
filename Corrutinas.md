@@ -128,9 +128,24 @@ launch(Dispatchers.Default) {
   - Forza la creación de un nuevo subproceso.
   - Costoso en tiempo de ejecución.
 
+### Async
 
+Es otra manera de ejecutar corrutinas. Es igual a ```launch {}```, excepto que retorna un resultado. El resultado regresa en forma de un _Deferred_, es decir como una promesa de lo que va a retornar en el futuro.
 
+Cuando necesitamos conocer el valor debemos de llamar a la función ```await()``` (función bloqueante)
 
+- Si el resultado está disponible, entonces regresa el valor inmediatamente.
+- Si el valor no está disponible, entonces detiene el hilo de proceso hasta que lo obtenga.
+
+```kotlin
+suspend fun getRandom() = Random.nextInt(1000)
+
+val valueDeferred = GlobalScope.async {
+    getRandom()
+}
+
+val finalValue = valueDeferred.await()
+```
 
 
 
