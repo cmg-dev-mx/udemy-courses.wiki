@@ -103,5 +103,35 @@ Usando la variable job, podepos acceder a las variables del ciclo de vida de la 
 - ```cancel()```: Nos permite cancelar el job. **Importante saber que cuando el job es cancelado, todos sus padres e hijos también se cancelan**.
 - ```join()```: Nos permite unir el job de la corrutina al hilo de ejecución actual, usualmente al MainThread.
 
+### Dispatchers
+
+Un dispatcher determina en que proceso o grupo de subproceso se va a ejecutar la corrutina. Diferentes dispatchers se encuentran disponibles en la especificación de la tarea.
+
+```kotlin
+launch(Dispatchers.Default) {
+    // do some CPU intensive processing task here
+}
+```
+
+#### Tipos de dispatchers
+
+- Main
+  - Proceso principal en aplicaciones manejadas por UI (por ejemplo Android).
+  - Tienen que ser definidas en gradle.
+- Default
+  - Útil en trabajo que requiera el uso intensivo del CPU.
+- IO
+  - Útil en la comunicación en redes o en la lectura/escritura de archivos.
+- Uncofined
+  - Empieza la corrutina en el dispatcher heredado que lo llamó. El sistema decide por nosotros.
+- ```newSingleThreadContext("myThread")```
+  - Forza la creación de un nuevo subproceso.
+  - Costoso en tiempo de ejecución.
+
+
+
+
+
+
 
 
