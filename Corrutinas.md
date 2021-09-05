@@ -2,7 +2,7 @@
 
 ## Descripción
 
-  En esta página se definen algunos conceptos de corrutinas
+En esta página se definen algunos conceptos de corrutinas
 
 ## Conceptos
 
@@ -19,6 +19,8 @@
 - **Dispatcher**: Administra en qué rama va a correr la corrutina.
 
 - **Error handlers**: Manejadores de errores.
+
+***
 
 ### Scope
 
@@ -160,3 +162,7 @@ launch(Dispatchers.Default) {
    // Back to default context
 }
 ```
+
+### Exception Handling
+
+El comportamiento de la excepción depende del constructor de la corrutina.
