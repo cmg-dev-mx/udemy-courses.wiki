@@ -30,8 +30,8 @@
 
     ```kotlin
     GlobalScope.launch {
-    	delay(1000L)
-    	println("Global scope")
+        delay(1000L)
+        println("Global scope")
     }
     ```
 
@@ -39,10 +39,10 @@
 
     ```kotlin
     runBlocking {
-    	launch {
-    		delay(1000L)
-    		println("Blocking task")
-    	}
+        launch {
+            delay(1000L)
+            println("Blocking task")
+        }
     }
     ```
 
@@ -50,8 +50,8 @@
 
     ```kotlin
     coroutineScope {
-    	delay(1000L)
-    	println("Custom coroutine scope")
+        delay(1000L)
+        println("Custom coroutine scope")
     }
     ```
 ### Context
@@ -67,10 +67,41 @@ Las funciones suspendibles son funciones que pueden correr dentro de una corruti
 
 ```kotlin
 suspend fun sayHello() {
-	println("Hello!")
+    println("Hello!")
 }
 
 GlobalScope.launch {
-	sayHello()
+    sayHello()
 }
 ```
+
+### Jobs
+
+Un Job es el manejador en donde la corrutina está corriendo en segundo plano. Nos permite manipular el ciclo de vida de una corrutina. La llamada ```.launch()``` retorna un Job. Además, los jobs viven en la jerarquía de otros Jobs, tanto padres como hijos.
+
+```kotlin
+Job {
+    Job {}
+    Job {
+        Job {}
+    }
+}
+```
+
+```kotlin
+val job1 = GlobalScope.launch() {
+    coroutineScope {
+        val job2 = launch {
+            // processing
+        }
+    }
+}
+```
+
+Usando la variable job, podepos acceder a las variables del ciclo de vida de la corrutina y sus métodos:
+
+- ```cancel()```: Nos permite cancelar el job. **Importante saber que cuando el job es cancelado, todos sus padres e hijos también se cancelan**.
+- ```join()```: Nos permite unir el job de la corrutina al hilo de ejecución actual, usualmente al MainThread.
+
+
+
