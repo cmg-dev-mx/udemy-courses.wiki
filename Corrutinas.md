@@ -147,6 +147,16 @@ val valueDeferred = GlobalScope.async {
 val finalValue = valueDeferred.await()
 ```
 
+### WithContext
 
+Nos permite cambiar fácilmente entre contextos de la aplicación. Nos permite cambiar fácilmente entre dispatchers. Es muy ligero en peso de procesamiento.
 
-
+```kotlin
+launch(Dispatchers.Default) {
+   // Default context
+   withContext(Dispatchers.IO) {
+       // IO Context
+   }
+   // Back to default context
+}
+```
