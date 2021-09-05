@@ -172,3 +172,25 @@ El comportamiento de la excepción depende del constructor de la corrutina.
 - Propaga el error a través de ña herarquía entre padres e hijos de proceso.
 - La excepción puede ser arrojada inmediatamente y los jobs fallarán.
 - Usa _try-catch_ o un manejador de excepciones.
+
+#### async
+
+- Excepciones son diferidas hasta que el resultado es consumido.
+- Si el resultado no es consumido, el error nunca es arrojado.
+- _try-catch_ en la corrutina o en la llamada de la función ```await()```.
+
+```kotlin
+val myHandler = CoroutineExceptionHandler { coroutineContext, throwable ->
+    // handlerException
+}
+
+launch(myHandler) {
+    // Do some task here
+    throw IndexOutOfBoundsException()
+}
+
+launch(Dispatchers.Default + myHandler) {
+    // Do some task here
+    throw IndexOutOfBoundsException()
+}
+```
