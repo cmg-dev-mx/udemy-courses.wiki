@@ -166,3 +166,9 @@ launch(Dispatchers.Default) {
 ### Exception Handling
 
 El comportamiento de la excepción depende del constructor de la corrutina.
+
+#### launch
+
+- Propaga el error a través de ña herarquía entre padres e hijos de proceso.
+- La excepción puede ser arrojada inmediatamente y los jobs fallarán.
+- Usa _try-catch_ o un manejador de excepciones.
