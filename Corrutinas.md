@@ -60,3 +60,17 @@ Es un conjunto de datos relacionados con la corrutina. Todas las corrutinas tien
 
 - **Dispatcher**: Es el hilo de ejecución en donde esta corriendo la corrutina.
 - **Job**: Manejador en el ciclo de vida de la corrutina.
+
+### Suspending functions
+
+Las funciones suspendibles son funciones que pueden correr dentro de una corrutina. Hacen que los callbacks sean innecesarias. 
+
+```kotlin
+suspend fun sayHello() {
+	println("Hello!")
+}
+
+GlobalScope.launch {
+	sayHello()
+}
+```
