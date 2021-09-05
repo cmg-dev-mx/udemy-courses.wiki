@@ -12,7 +12,7 @@
 
 - **Funciones suspendibles**: funciones que pueden correr en una corrutina (pueden suspenderse).
 
-- **Job**: Es el que controlas las corrutinas
+- **Job**: Es el que controla las corrutinas
 
 - **Deferrer**: Es el resultado futuro de la corrutina. Le dice al programa que espere a que el resultado de la corrutina sea devuelta.
 
@@ -54,4 +54,9 @@
     	println("Custom coroutine scope")
     }
     ```
+### Context
 
+Es un conjunto de datos relacionados con la corrutina. Todas las corrutinas tienen un contexto asociado. Las partes más importantes del contexto son:
+
+- **Dispatcher**: Es el hilo de ejecución en donde esta corriendo la corrutina.
+- **Job**: Manejador en el ciclo de vida de la corrutina.
