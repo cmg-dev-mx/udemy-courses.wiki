@@ -4,6 +4,14 @@
 
 En este proyecto se realiza la lectura de una imagen de internet y su manipulación a escala de grises, utilizando corrutinas. [Enlace](https://github.com/cmg-dev-mx/udemy-courses/tree/master/Coroutines/ImageProcessingCoroutines)
 
+## Paises
+
+En éste proyecto se realiza el consumo de una API de internet para el enlistado de paises. Se realiza la implementación de la misma con corrutinas y la librería Retrofit. [Enlace](https://github.com/cmg-dev-mx/udemy-courses/tree/master/Coroutines/AndroidCoroutinesRetrofit)
+
+## Login
+
+En éste proyecto se realiza la gestión básica de registro y login, usando la base de datos Room (4.2.0-alpha04 por compatibilidad con Android Studio 4.3.1 patch 3) y corrutinas. [Enlace](https://github.com/cmg-dev-mx/udemy-courses/tree/master/Coroutines/CoroutinesRoom)
+
 # Kotlin
 
 ## Básicos de corrutinas
