@@ -41,7 +41,69 @@ runBlocking {
 
 ## Creando flujos de datos
 
+Tenemos varias formas de crear un flujo de datos. El caso mas simple es ir emitiendo uno a uno los datos como se muestra a continuación:
+
+```kotlin
+fun sendNumbers() = flow {
+    for (i in 1..10) {
+        emit(i)
+    }
+}
+```
+
+Una colección puede ser convertida directamente en un flujo de datos:
+
+```kotlin
+fun sendNumbers() = listOf(1, 2, 3).asFlow()
+```
+
+Tambiñen puede ser generado de un numero de parámetros de cualquier tipo:
+
+```kotlin
+fun sendNumbers() = flowOf("One", "Two", "Three")
+```
+
 ## Propiedades
+
+- Los flujos de datos son "fríos"
+  - El código no se ejecuta hasta que la función ```collect``` es llamada.
+
+    ```kotlin
+    fun sendNumbers(): Flow<Int> = flow {
+        val list = listOf(1, 2, 3)
+        list.forEach { emit(it) }
+    }
+
+    runBlocking {
+        val numbersFlow = sendNumbers()
+        println("Flow hasn't started yet")
+        println("Starting flow now:")
+        numbersFlow.collect { println(it) }
+    }
+    ```
+
+- Un flujo de datos no puede ser cancelado por si mismo
+  - Será cancelado cuando la corrutina que lo acompaña es cancelado. Esto quiere decir que el flujo de datos es transparente por cancelación.
+
+    ```kotlin
+    fun sendNumbers(): Flow<Int> = flow {
+        val list = listOf(1, 2, 3)
+        list.forEach { 
+            delay(400)
+            emit(it) 
+        }
+    }
+
+    runBlocking {
+        val numbersFlow = sendNumbers()
+        println("Flow hasn't started yet")
+        println("Starting flow now:")
+        withTimeoutOrNull(1000) {
+            numbersFlow.collect { println(it) }
+        }
+    }
+    ```
+
 
 ## Operadores
 
