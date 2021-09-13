@@ -104,8 +104,66 @@ fun sendNumbers() = flowOf("One", "Two", "Three")
     }
     ```
 
-
 ## Operadores
+
+Los operadores ayudan a transformar los datos del flujo de datos de alguna manera. Los operadores toman el dato de entrada del flujo, lo transforma y lo devuelve al flujo de datos.
+
+Los operadores son fríos. Al igual que los flujos de datos, los operadores no ejecutan su funcionalidad hasta que no se llame a la función ```collect``` de esa operación.
+
+El flujo de datos retornados son **síncronos**. Los operadores no son funciones suspendidas, es una operación que cuando es registrada en el flujo, será aplicada cuando el flujo se active. El valor de retorno regresa inmediatamente.
+
+- map
+  - Mapea un flujo de datos dentro de otro flujo
+
+    ```kotlin
+    (1..10).asFlow()
+        .map {
+            delay(500)
+            "mapping $it"
+        }
+        .collect {
+            println(it)
+        }
+    ```
+
+- filter
+  - Filtra los valores de un flujo de datos de acuerdo a un predicado (regla)
+
+    ```kotlin
+    (1..10).asFlow()
+        .filter {
+            it % 2 == 0
+        }
+        .collect {
+            println(it)
+        }
+    ```
+- transform
+  - Puede eimit cualquier valor en cualquier punto.
+
+    ```kotlin
+    (1..10).asFlow()
+        .transform {
+            emit("Emmiting string value $it")
+            emit(it)
+        }
+        .collect {
+            println(it)
+        }
+    ```
+
+- take
+  - Toma solamente un número de valores, ignorando el resto.
+
+    ```kotlin
+    (1..10).asFlow()
+        .take(2)
+        .collect {
+            println(it)
+        }
+    ```
+
+
 
 ## Buffering de datos
 
