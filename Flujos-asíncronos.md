@@ -57,7 +57,7 @@ Una colección puede ser convertida directamente en un flujo de datos:
 fun sendNumbers() = listOf(1, 2, 3).asFlow()
 ```
 
-Tambiñen puede ser generado de un numero de parámetros de cualquier tipo:
+También puede ser generado de un numero de parámetros de cualquier tipo:
 
 ```kotlin
 fun sendNumbers() = flowOf("One", "Two", "Three")
@@ -112,58 +112,80 @@ Los operadores son fríos. Al igual que los flujos de datos, los operadores no e
 
 El flujo de datos retornados son **síncronos**. Los operadores no son funciones suspendidas, es una operación que cuando es registrada en el flujo, será aplicada cuando el flujo se active. El valor de retorno regresa inmediatamente.
 
-- map
-  - Mapea un flujo de datos dentro de otro flujo
+- ```map { ... }``` Mapea un flujo de datos dentro de otro flujo
 
-    ```kotlin
-    (1..10).asFlow()
-        .map {
-            delay(500)
-            "mapping $it"
-        }
-        .collect {
-            println(it)
-        }
-    ```
+  ```kotlin
+  (1..10).asFlow()
+      .map {
+          delay(500)
+          "mapping $it"
+      }
+      .collect {
+          println(it)
+      }
+  ```
 
-- filter
-  - Filtra los valores de un flujo de datos de acuerdo a un predicado (regla)
+- ```filter { ... }``` Filtra los valores de un flujo de datos de acuerdo a un predicado (regla)
 
-    ```kotlin
-    (1..10).asFlow()
-        .filter {
-            it % 2 == 0
-        }
-        .collect {
-            println(it)
-        }
-    ```
-- transform
-  - Puede eimit cualquier valor en cualquier punto.
+  ```kotlin
+  (1..10).asFlow()
+      .filter {
+          it % 2 == 0
+      }
+      .collect {
+          println(it)
+      }
+  ```
+- ```transform { ... }``` Puede eimit cualquier valor en cualquier punto.
 
-    ```kotlin
-    (1..10).asFlow()
-        .transform {
-            emit("Emmiting string value $it")
-            emit(it)
-        }
-        .collect {
-            println(it)
-        }
-    ```
+  ```kotlin
+  (1..10).asFlow()
+      .transform {
+          emit("Emmiting string value $it")
+          emit(it)
+      }
+      .collect {
+          println(it)
+      }
+  ```
 
-- take
-  - Toma solamente un número de valores, ignorando el resto.
+- ```take()``` Toma solamente un número de valores, ignorando el resto.
 
-    ```kotlin
-    (1..10).asFlow()
-        .take(2)
-        .collect {
-            println(it)
-        }
-    ```
+  ```kotlin
+  (1..10).asFlow()
+      .take(2)
+      .collect {
+          println(it)
+      }
+  ```
 
+### Operadores terminales
 
+Los operadores terminales nos permiten convertir un flujo de datos en una colección.
+
+- ```collect { ... }``` Nos permite usar los datos recibidos en un flujo y hacer algún proceso con los datos.
+- ```toList()``` Nos permite transformar un flujo de datos en una lista.
+- ```toSet()``` Nos permite convertir un flujo de datos en una lista *set*, el cual solamente puede tener valores únicos.
+- ```reduce { ... }``` Nos permite realizar operaciones con la acumulación de datos proveidos por un flujo.
+
+  ```kotlin
+  val size = 10
+  val factorial = (1..size).asFlow()
+      .reduce { accumulator, value ->
+          accumulator * value
+      }
+  println("Factorial of $size is $factorial")
+  ```
+
+- ```flowOn()``` Nos permite cambiar entre contextos en el cual se va emitir el flujo.
+
+  ```kotlin
+  (1..10).asFlow()
+      .flowOn(Dispatchers.IO)
+      .collect {
+          println(it)
+      }
+  ```
 
 ## Buffering de datos
 
