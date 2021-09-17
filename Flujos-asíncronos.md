@@ -189,6 +189,43 @@ Los operadores terminales nos permiten convertir un flujo de datos en una colecc
 
 ## Buffering de datos
 
+Los buffers de flujos se usan para acumular los valores, en caso que el procesamiento del flujo tarde mucho tiempo. Los datos pueden ser procesados después.
+
+En el siguiente ejemplo se realiza el proceso sin el uso del buffer. En éste caso el tiempo real usado para el procesamiento de los datos es ~1200ms:
+
+```kotlin
+fun generate(): Flow<Int> = flow {
+    for (i in 1..3) {
+        delay(100)
+        emit(i)
+    }
+}
+
+val time = measureTimeMillis {
+    generate().collect { value ->
+        delay(300)
+        print(value)
+    }
+}
+
+println("Collected in $time ms")
+```
+
+Ahora, para resolver el mismo problema pero usando buffers de datos, se realiza lo siguiente:
+
+```kotlin
+val time = measureTimeMillis {
+    generate()
+        .buffer()
+        .collect { value ->
+            delay(300)
+            print(value)
+        }
+}
+```
+
+Al final, el proceso final se tarda aproximadamente ~1000ms, correspondientes a la primera emisión del valor, y los 900 restantes de cada proceso de manipulación de los datos del flujo.
+
 ## Composición de flujos
 
 ## Manejo de excepciones
