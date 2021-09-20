@@ -512,3 +512,7 @@ Para el manejo de exceptiones en flujos asíncronos, tenemos las siguientes oper
           println(it)
       }
   ```
+
+# Canales
+
+Los canales son colas de datos.
