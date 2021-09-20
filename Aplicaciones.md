@@ -16,4 +16,8 @@ En éste proyecto se realiza la gestión básica de registro y login, usando la 
 
 ## Básicos de corrutinas
 
-En este proyecto se realizan los ejercicios básicos para el entendimiento de la utilización de las corrutinas en Kotlin. El proyecto fue realizado en Intellij Idea [Enlace](https://github.com/cmg-dev-mx/udemy-courses/tree/master/Coroutines/1_Coroutines_basics)
+En este proyecto se realizan los ejercicios básicos para el entendimiento de la utilización de las corrutinas en Kotlin. El proyecto fue realizado en Intellij Idea. [Enlace](https://github.com/cmg-dev-mx/udemy-courses/tree/master/Coroutines/1_Coroutines_basics)
+
+## Flujos asíncronos
+
+En este proyecto se realizan los ejemplos de manipulación de flujos de datos asíncrnos, así como el manejo de sus excepciones. El proyecto fue realizado en Intellij Idea. [Enlace](https://github.com/cmg-dev-mx/udemy-courses/tree/master/Coroutines/AsynchronousFlow)
