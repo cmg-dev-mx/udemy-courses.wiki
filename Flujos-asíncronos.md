@@ -228,4 +228,94 @@ Al final, el proceso final se tarda aproximadamente ~1000ms, correspondientes a 
 
 ## Composición de flujos
 
+Cuando se encuentran 2 flujos de datos separados y se requiere que se junten o se realicen procesos entre ellos, podemos usar los siguientes operadores:
+
+- ```zip() { ... }``` Hace coincidir cada valor de 2 flujos.
+
+  ```kotlin
+  val english = flowOf("One", "Two", "Three")
+  val french = flowOf("Un", "Deux", "Trois")
+  english.zip(french) { a, b ->
+      "'$a' in french is '$b'" 
+  }
+  .collect {
+      println(it)
+  }
+  ```
+
+- ```combine()``` Combina el último valor del primer flujo con el último valor del segundo flujo.
+
+  ```kotlin
+  val numbers = (1..5).asFlow()
+      .onEach {
+          delay(3000)
+      }
+  val values = flowOf("One", "Two", "Three", "Four", "Five")
+      .onEach {
+          delay(400)
+      }
+  
+  numbers.combine(values) { a, b ->
+      "$a -> $b"
+  }.collect {
+      println(it)
+  }
+  ```
+
 ## Manejo de excepciones
+
+Para el manejo de exceptiones en flujos asíncronos, tenemos las siguientes operaciones:
+
+- ```try { ... } catch (e: Exception) { ... }``` Podemos envolver la función que colecta todo el flujo de datos para mantener el contron en cuanto se presente un error.
+
+  ```kotlin
+  try {
+      (1..3).asFlow()
+          .onEach { 
+              check(it != 2) 
+          }
+          .collect { 
+              println(it) 
+          }
+  } catch (e: Exception) {
+      println("Caught exception $e")
+  }  ```
+
+- ```catch { ... }``` Una excepción en flujos de datos puede ser capturado con éste operador.
+
+  ```kotlin
+    (1..3).asFlow()
+      .onEach { 
+        check(it != 2) 
+      }
+      .catch { e -> 
+        println("Caught exception $e") 
+      }
+      .collect { 
+        println(it) 
+      }
+  ```
+
+  Nota importante: La función ```catch {}``` detecta cualquier excepción que se produzca por encima del operador, no por debajo.
+
+- ```onCompletion()``` Cuando el flujo ha terminado, podemos recibir la causa si es que falló el flujo. Es el equivalente al operador ```finally {}```.
+
+  ```kotlin
+  (1..3).asFlow()
+      .onEach {
+          check(it != 2)
+      }
+      .onCompletion { cause ->
+          if (cause != null) {
+              println("Flow completed with $cause")
+          } else {
+              println("Flow completed successfully")
+          }
+      }
+      .catch { e ->
+          println("Caught exception $e")
+      }
+      .collect {
+          println(it)
+      }
+  ```
