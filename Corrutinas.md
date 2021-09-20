@@ -191,7 +191,7 @@ launch(Dispatchers.Default + myHandler) {
 }
 ```
 
-## Flujos asíncronos
+# Flujos asíncronos
 
 Un flujo es una transmisión de valores que son computados asíncronamente.
  
@@ -207,7 +207,7 @@ La forma en la que podemos crear un flujo de datos es con los siguientes element
 
 Algo importante a considerar es que el flujo no transite los datos hasta que llamamos a la función ```collect()``` en ese flujo de datos y empecemos a procesar esos valores.
 
-### Implementación de un flujo de datos
+## Implementación de un flujo de datos
 
 Para la emisión de un flujo de datos, debemos de clarar la función como en éste ejemplo:
 
@@ -232,7 +232,7 @@ runBlocking {
 }
 ``` 
 
-### Creando flujos de datos
+## Creando flujos de datos
 
 Tenemos varias formas de crear un flujo de datos. El caso mas simple es ir emitiendo uno a uno los datos como se muestra a continuación:
 
@@ -256,7 +256,7 @@ También puede ser generado de un numero de parámetros de cualquier tipo:
 fun sendNumbers() = flowOf("One", "Two", "Three")
 ```
 
-### Propiedades
+## Propiedades
 
 - Los flujos de datos son "fríos"
   - El código no se ejecuta hasta que la función ```collect``` es llamada.
@@ -297,7 +297,7 @@ fun sendNumbers() = flowOf("One", "Two", "Three")
     }
     ```
 
-### Operadores
+## Operadores
 
 Los operadores ayudan a transformar los datos del flujo de datos de alguna manera. Los operadores toman el dato de entrada del flujo, lo transforma y lo devuelve al flujo de datos.
 
@@ -352,7 +352,7 @@ El flujo de datos retornados son **síncronos**. Los operadores no son funciones
       }
   ```
 
-### Operadores terminales
+## Operadores terminales
 
 Los operadores terminales nos permiten convertir un flujo de datos en una colección.
 
@@ -419,7 +419,7 @@ val time = measureTimeMillis {
 
 Al final, el proceso final se tarda aproximadamente ~1000ms, correspondientes a la primera emisión del valor, y los 900 restantes de cada proceso de manipulación de los datos del flujo.
 
-### Composición de flujos
+## Composición de flujos
 
 Cuando se encuentran 2 flujos de datos separados y se requiere que se junten o se realicen procesos entre ellos, podemos usar los siguientes operadores:
 
@@ -455,7 +455,7 @@ Cuando se encuentran 2 flujos de datos separados y se requiere que se junten o s
   }
   ```
 
-### Manejo de excepciones
+## Manejo de excepciones
 
 Para el manejo de exceptiones en flujos asíncronos, tenemos las siguientes operaciones:
 
