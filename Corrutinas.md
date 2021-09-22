@@ -515,7 +515,7 @@ Para el manejo de exceptiones en flujos asíncronos, tenemos las siguientes oper
 
 # Canales
 
-Los canales son colas de datos. Se usa cuando tienes un proceso que agrega los datos al canal y tienes otro que lo va consumiendo.
+Los canales son colas de datos. Se usa cuando tienes un proceso que agrega los datos al canal y tienes otro que lo va consumiendo. Nos permite implementar una comunicación entre corrutinas a traves de ellos.
 
 Una corrutina puede poner elementos a un canal asincrónicamente con el método ```send(data)```, de un modo no bloqueante. Para recibir esos datos se hace uso de la función bloqueante ```receive()```. Para cerrar el canal de datos cuando ya no hay más elementos se usa la función ```close()```.
 
@@ -531,3 +531,101 @@ for (i in 1..5) {
     println(channel.receive())
 }
 ```
+
+En caso de que el canal se encuentre cerrado, nosotros podemos generar un ciclo dentro del canal hasta que la función ```close()``` se ejecute.
+
+```kotlin
+val channel = Channel<Int>()
+launch {
+    for (x in 1..5) {
+        channel.send(x * x)
+    }
+    channel.close()
+}
+
+for (i in channel) {
+    println(i)
+}
+```
+## Productor de canales
+
+En lugar de instanciar un bojeto de la clase Channel y enviar información hacia él, el productor de canales permite que una fuente de datos pueda crear y retornar un canal. Este productor requiere un scope de corrutinas.
+
+```kotlin
+CoroutineScope.produce { /*...*/ }
+```
+
+```kotlin
+val channel = produce {
+    for (x in 1..5) {
+        channel.send(x * x)
+    }
+}
+
+for (i in channel) {
+    println(i)
+}
+```
+
+Para escribir el código de una manera simplificada, podemos usar las funciones extendidas para devolver el mismo resultado.
+
+```kotlin
+fun CoroutineScope.produceSquares() = produce {
+    for (x in 1..5) {
+        send(x * x)
+    }
+}
+
+for (i in produceSquares()) {
+    println(i)
+}
+```
+
+También podemos simplificar la manera en la que el canal está siendo consumido, dado que la función que crea el canal tiene un scope.
+
+```kotlin
+fun CoroutineScope.produceSquares() = produce {
+    for (x in 1..5) {
+        send(x * x)
+    }
+}
+
+produceSquares().consumeEach {
+    println(it)
+}
+```
+
+## Pipelines
+
+Un pipeline es un patrón de desarrollo en donde la salida de un canal de datos es dado como entrada de datos de otro canal. En algún ejemplo se puede dar que una corrutina esta produciendo (puede que infinitamente) una serie de datos y por otro lado podemos tener una o más corrutinas que consumen y transforman esos valores.
+
+```kotlin
+fun CoroutineScope.produceNumbers() = produce<Int> {
+    var x = 1
+    while (true) {
+        send(x++)
+    }
+}
+
+fun CoroutineScope.square(numbers: ReceiveChannel<Int>) = produce {
+    for (x in numbers) {
+        send(x * x)
+    }
+}
+
+val numbers = produceNumbers()
+val squares = square(numbers)
+for (i in 1..5) {
+    println(squares.receive())
+}
+println("Done!")
+coroutineContext.cancelChildren()
+```
+
+## Fan-out
+
+## Fan-in
+
+## Buffered Channels
+
+## Ticker Channels
