@@ -515,4 +515,19 @@ Para el manejo de exceptiones en flujos asíncronos, tenemos las siguientes oper
 
 # Canales
 
-Los canales son colas de datos.
+Los canales son colas de datos. Se usa cuando tienes un proceso que agrega los datos al canal y tienes otro que lo va consumiendo.
+
+Una corrutina puede poner elementos a un canal asincrónicamente con el método ```send(data)```, de un modo no bloqueante. Para recibir esos datos se hace uso de la función bloqueante ```receive()```. Para cerrar el canal de datos cuando ya no hay más elementos se usa la función ```close()```.
+
+```kotlin
+val channel = Channel<Int>()
+launch {
+    for (x in 1..5) {
+        channel.send(x * x)
+    }
+}
+
+for (i in 1..5) {
+    println(channel.receive())
+}
+```
