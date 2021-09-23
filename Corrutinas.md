@@ -674,6 +674,8 @@ repeat(6) {
 coroutineContext.cancelChildren()
 ```
 
+El orden en el que los datos son enviados al canal es el mismo orden en el que salen del canal. 
+
 ## Buffered Channels
 
 ## Ticker Channels
