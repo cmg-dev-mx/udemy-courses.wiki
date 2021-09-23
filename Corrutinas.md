@@ -755,10 +755,65 @@ withContext(Dispatchers.Default) {
 println("Counter = $counter")
 ```
 
-
-
 ## Solucíón 1: Variables atómicas
 
-## Solución 2: Confinamiento de hijos
+La forma más fácil de resolver este problema es con el uso de variables atómicas. Las variables atómicas permiten ser modificadas solamente por un hilo de proceso a la vez. En el código siguiente se muestra como poder implementar esta solución:
+
+```kotlin
+var counter = AtomicInteger()
+withContext(Dispatchers.Default) {
+    massiveRun { counter.incrementAndGet() }
+}
+println("Counter = $counter")
+```
+
+Esta solución trabaja bien con tipos de datos primitivos y colecciones. El problema recide para objetos de datos complejos sin las implementaciones adecuadas de aseguramiento de hilos (thread-safe).
+
+## Solución 2: Confinamiento de hilos
+
+Es básicamente la idea de que todos los accesos a los datos compartidos se encuentran confinados en un hilo simple. Existen 2 formas de implementar esta solución:
+
+- **Fine-grained**: Cada individuo cambia de contexto para modificar el valor. En cuestión de rendimiento es mucho más lento que las demás implementaciones.
+
+```kotlin
+val counterContext = newSingleThreadContext("CounterContext")
+var counter = 0
+withContext(Dispatchers.Default) {
+    massiveRun { 
+        withContext(counterContext) {
+            counter++
+        }
+    }
+}
+println("Counter = $counter")
+```
+
+- **Coarse-grained**: Significa que toda la función corre en un hilo de proceso simple. Es mucho más rápido que el anterior, y no se tiene que manejar el switch de contexto. El problema es que en realidad no tenemos una ejecución paralela de corrutinas que trabaje independientemente.
+
+```kotlin
+val counterContext = newSingleThreadContext("CounterContext")
+var counter = 0
+withContext(counterContext) {
+    massiveRun { counter++ }
+}
+println("Counter = $counter")
+```
 
 ## Solución 3: Bloqueos de exclusión mutua (**mutex**)
+
+Esta solución bloquea el acceso de ejecución a una parte sensible del código. Una corrutina puede bloquear y desbloquear el mutex. La función `withLock { ... }` proveé la funcionalidad necesaria para realizar ésta operación.
+
+```kotlin
+val mutex = Mutex()
+var counter = 0
+withContext(Dispatchers.Default) {
+    massiveRun { 
+        mutex.withLock {
+            counter++
+        }
+    }
+}
+println("Counter = $counter")
+```
+
+Esta solución tiene un rendimiento menor que el uso de variables atómicas, pero si que es mejor que estar cambiando de contexto cada ves que se quiere modificar el valor de la variable.
