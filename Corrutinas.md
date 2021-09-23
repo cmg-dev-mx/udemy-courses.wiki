@@ -678,4 +678,22 @@ El orden en el que los datos son enviados al canal es el mismo orden en el que s
 
 ## Buffered Channels
 
+Los canales tienen una capacidad ilimitada por defecto. Para limitar esa capacidad y controlar que no suceda un error inesperado por esta característica, se utilizan los canales con buffer. Cuando se llega a esa capacidad, la corrutina que envía los datos al canal se mantiene en espera, hasta que se le vuelve a generar espacio en el buffer.
+
+```kotlin
+val channel = Channel<Int>(4)
+val sender = launch {
+    repeat(10) {
+        channel.send(it)
+        println("Sent $it")
+    }
+}
+
+repeat(3) {
+    delay(1000L)
+    println("Received ${channel.receive()}")
+}
+sender.cancel()
+```
+
 ## Ticker Channels
