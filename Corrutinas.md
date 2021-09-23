@@ -16,8 +16,6 @@
 
 - **Error handlers**: Manejadores de errores.
 
-***
-
 ### Scope
 
   Proveen métodos del ciclo de vida para las corrutinas. Nos permite empezar y detener corrutinas.
@@ -190,6 +188,10 @@ launch(Dispatchers.Default + myHandler) {
     throw IndexOutOfBoundsException()
 }
 ```
+
+
+***
+
 
 # Flujos asíncronos
 
@@ -513,6 +515,10 @@ Para el manejo de exceptiones en flujos asíncronos, tenemos las siguientes oper
       }
   ```
 
+
+***
+
+
 # Canales
 
 Los canales son colas de datos. Se usa cuando tienes un proceso que agrega los datos al canal y tienes otro que lo va consumiendo. Nos permite implementar una comunicación entre corrutinas a traves de ellos.
@@ -713,6 +719,10 @@ delay(1000)
 println("Done!")
 tickerChannel.cancel()
 ```
+
+
+***
+
 
 # Concurrencia y estados compartidos
 
