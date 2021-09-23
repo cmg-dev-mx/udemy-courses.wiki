@@ -697,3 +697,19 @@ sender.cancel()
 ```
 
 ## Ticker Channels
+
+Éste es un tipo especial de canal el cual produce periódicamente un valor después de un tiempo de espera dado. Este tiene un valor de espera inicial.
+
+```kotlin
+val tickerChannel = ticker(delayMillis = 100L, initialDelayMillis = 0)
+launch {
+    val startTime = System.currentTimeMillis()
+    tickerChannel.consumeEach {
+        val delta = System.currentTimeMillis() - startTime
+        println("Received tick after $delta")
+    }
+}
+delay(1000)
+println("Done!")
+tickerChannel.cancel()
+```
