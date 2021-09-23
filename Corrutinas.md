@@ -728,6 +728,35 @@ tickerChannel.cancel()
 
 ## Problemas de estados compartidos
 
+Sabemos que las corrutinas pueden actualizar y compartir estados variables concurrentemente. El problema es que algunas actualizaciones pueden perderse en el caso de que 2 corrutinas actualizan la misma variable al mismo tiempo. Tenemos el siguiente ejemplo en donde se presenta éste problema:
+
+```kotlin
+suspend fun massiveRun(action: suspend() -> Unit) {
+    val n = 100
+    val k = 1000
+    val time = measureTimeMillis {
+        coroutineScope {
+            repeat(n) {
+                launch {
+                    repeat(k) {
+                        action()
+                    }
+                }
+            }
+        }
+    }
+    println("Completed ${n * k} actions in $time ms")
+}
+
+var counter = 0
+withContext(Dispatchers.Default) {
+    massiveRun { counter++ }
+}
+println("Counter = $counter")
+```
+
+
+
 ## Solucíón 1: Variables atómicas
 
 ## Solución 2: Confinamiento de hijos
