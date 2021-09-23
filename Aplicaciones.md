@@ -21,3 +21,7 @@ En este proyecto se realizan los ejercicios básicos para el entendimiento de la
 ## Flujos asíncronos
 
 En este proyecto se realizan los ejemplos de manipulación de flujos de datos asíncrnos, así como el manejo de sus excepciones. El proyecto fue realizado en Intellij Idea. [Enlace](https://github.com/cmg-dev-mx/udemy-courses/tree/master/Coroutines/AsynchronousFlow)
+
+## Canales de datos
+
+En este proyecto se realizan los ejemplos de manipulación de canales de datos usados en los flujos de datos y corrutinas. El proyecto fue realizado en IntelliJ Idea. [Enlace](https://github.com/cmg-dev-mx/udemy-courses/tree/master/Coroutines/Channels)
