@@ -624,6 +624,31 @@ coroutineContext.cancelChildren()
 
 ## Fan-out
 
+Si múltiples corrutinas reciben información de un mismo canal, los valores serán distribuidos entre ellos.
+
+```kotlin
+fun CoroutineScope.produceNumbers() = produce<Int> {
+    var x = 1
+    while (true) {
+        send(x++)
+        delay(100L)
+    }
+}
+
+fun CoroutineScope.launchProcessor(id: Int, channel: ReceiveChannel<Int>) = launch {
+    for (msg in channel) {
+        println("Processor #$id received $msg")
+    }
+}
+
+val producer = produceNumbers()
+repeat(5) {
+    launchProcessor(it, producer)
+}
+delay(500L)
+producer.cancel()
+```
+
 ## Fan-in
 
 ## Buffered Channels
