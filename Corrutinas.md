@@ -713,3 +713,13 @@ delay(1000)
 println("Done!")
 tickerChannel.cancel()
 ```
+
+# Concurrencia y estados compartidos
+
+## Problemas de estados compartidos
+
+## Solucíón 1: Variables atómicas
+
+## Solución 2: Confinamiento de hijos
+
+## Solución 3: Bloqueos de exclusión mutua (**mutex**)
