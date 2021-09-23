@@ -14,7 +14,7 @@ Es una metodología de desarrollo de software en el cual las pruebas conducen el
 
 Un aspecto importante de TDD es que es independiente de la plataforma. Esto significa que puede ser aplicado sin importar el lenguaje de programación requerido, el dominio o el framework utilizado para el desarrollo del producto.
 
-### Ciclo de vida del desarrollo con TDD
+## Ciclo de vida del desarrollo con TDD
 
 El desarrollo de un producto siendo guiado por TDD, puede separarse en 3 pasos principales:
 
@@ -22,3 +22,10 @@ El desarrollo de un producto siendo guiado por TDD, puede separarse en 3 pasos p
 2. Estado verde. Aqui tenemos que escribir el mínimo solución de software posible para hacer que la prueba pase lo más rápido posible. Debemos enfocarnos solamente en una pequeña parte de la funcionalidad.
 3. Refactor. En este paso se realiza la eliminación del posible código duplicado u otro pequeño problema. Durante esta fase, la resolución que implementamos debe quedar feractorizada para corresponder perfectamente a la arquitectura que estamos implementando. Esta fase logra que el sistema sea leíble y mantenible, pero no cambia el comportamiento del sistema.
 
+## Las 3 reglas del TDD
+
+Pronunciadas por el tío Bob Martin (Clean Architecture):
+
+1. No puedes escribir código productivo hasta que hayas escrito una prueba unitaria fallando.
+2. No puedes escribir más de una prueba unitaria de la suficiente para fallar, y no compilar es fallar.
+3. No puedes escribir más código productivo de la suficiente para pasar la prueba unitaria actual.
