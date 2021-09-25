@@ -67,4 +67,36 @@ más      |  /______________________________\
 barato   v
 ```
 
+## Tipos de TDD
 
+### Clasisísta (Chicago school, inside out, black box)
+
+- Kent Beck, Uncle Bobo, Ron Jeffries
+- No se usan mocks
+- Prueba solamente el resultado final (estado)
+- Diseño emergente
+- Black box testing
+
+Pros:
+- Refactorización rápida
+
+Contras:
+- El error puede ser difícil de identificar
+- Cobertura reduntante
+
+### Outside In (London school, mockist, white box)
+
+- Steve Freeman, Sandi Metz, J.B. Rainsberger
+- Vasto uso de mocks
+- Prueba de interacciones
+- Diseño por adelantado
+- White box testing
+
+Pros:
+- Errores fáciles de localizar
+- Diseño por adelantado
+- Refuerza el diseño de la arquitectura
+
+Contras:
+- Refactorización del API de las clases públicas requiere trabajo extra en las pruebas
+- Puede producir falsos positivos
