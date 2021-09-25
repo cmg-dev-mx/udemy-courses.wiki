@@ -69,8 +69,8 @@ barato   v
 
 ## Tipos de TDD
 
-### Clasisísta (Chicago school, inside out, black box)
-
+### Clasisísta
+- Chicago school, inside out, black box
 - Kent Beck, Uncle Bobo, Ron Jeffries
 - No se usan mocks
 - Prueba solamente el resultado final (estado)
@@ -84,8 +84,8 @@ Contras:
 - El error puede ser difícil de identificar
 - Cobertura reduntante
 
-### Outside In (London school, mockist, white box)
-
+### Outside In
+- London school, mockist, white box
 - Steve Freeman, Sandi Metz, J.B. Rainsberger
 - Vasto uso de mocks
 - Prueba de interacciones
