@@ -29,3 +29,42 @@ Pronunciadas por el tío Bob Martin (Clean Architecture):
 1. No puedes escribir código productivo hasta que hayas escrito una prueba unitaria fallando.
 2. No puedes escribir más de una prueba unitaria de la suficiente para fallar, y no compilar es fallar.
 3. No puedes escribir más código productivo de la suficiente para pasar la prueba unitaria actual.
+
+## Precondiciones para las pruebas
+
+- Deben ser rápidas: Nos permite ejecutarlas frecuentemente
+- Deben ser independientes: La ejecución de la prueba debe dejar el estado del sistema como se encontraba inicialmente.
+- Debe ser repetible: Podrá probarse bajo cualquier ambiente.
+- Se debe autovalidar: Debe validar si el resultado es falso o verdadero. No debe existir ambigüedad en el resultado de la prueba.
+- Debe ser oportuna: Se debe escribir antes de que se implemente el código que debe validar.
+
+## Tipos de pruebas automatizadas
+
+- Unitarias: Pruebsa pequeñas que evaluan bloques de código, usualmente un método.
+- Integración: Los módulos del programa son combinados y probados como un grupo.
+- End to end: Prueban todo el flujo de trabajo de la aplicación de inicio a fin. Simula a un usuario.
+
+## Piramide de pruebas de Google
+
+```
+Lento,   ^ 
+más caro |                 /\                   - Difíciles de escribir
+         |                /  \                  - Lentos para ejecutar
+         |               /    \                 - No indican el problema exacto
+         |              / E2E  \  10%           - Buenas para pruebas de regresión
+         |             /        \
+         |            /__________\
+         |           /            \
+         |          /              \
+         |         /   Integración  \  20%
+         |        /                  \
+         |       /____________________\
+         |      /                      \
+         |     /                        \       - Fácil de escribir
+         |    /         Unitarias        \  70% - Rapidos para ejecutar
+Rápido,  |   /                            \     - Indican el error exactamente
+más      |  /______________________________\
+barato   v
+```
+
+
