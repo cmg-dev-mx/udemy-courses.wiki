@@ -41,3 +41,36 @@ La arquitectura limpia (clean architecture) es una manera de organizar un projec
 - Capa más volatil, es decir que es más propensa a cambiar.
 - Interactua con las interfaces para recuperar datos.
 - UI, Frameworks, dispositivos, etc.
+
+# Principios SOLID
+
+## S: Single responsibility
+
+- Una clase debería tener un solo trabajo.
+- Una razón de cambiar.
+- Si tiene 2 razones de cambiar, debe ser separado en 2 clases diferentes.
+
+## O: Open-Closed
+
+- Abierto a extenderse, pero cerrado para modificarse.
+- Si se debe agregar nueva funcionalidad, debe ser agregado como una extensión de la clase.
+- Poner funcionalidad estable en clases abstractas.
+- Poner funcionalidad volatil en clases de extensión.
+
+## L: Liskov substitution
+
+- Las clases de bajo nivel pueden ser substituidas sin afectar los niveles más altos.
+- Logrado usando clases abstractas e interfaces.
+
+## I: Interface Segregation
+
+- Usa interfaces para anunciar una funcionalidad.
+- Muchas interfaces específicas son mejores que una interfaz genérica.
+- La interfaz solamente expone los métodos que requiere la clase dependiente y no más.
+
+## D: Dependency Injection
+
+- Clases concretas dependen de clases abstractas, no al revés.
+- La funcionalidad volatid depende de la funcionalidad estable.
+- La funcionalidad específica de un framework depende de las reglas de negocio.
+
