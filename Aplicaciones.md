@@ -20,6 +20,10 @@ En éste poryecto se realiza el ejemplo de una prueba unitaria con JUnit. [Enlac
 
 Proyecto Android realizado por medio de la metodología de desarrollo TDD. [Enlace](https://github.com/cmg-dev-mx/udemy-courses/tree/master/TDD/Groovy)
 
+## Shell Notes App
+
+Proyecto Android realizado por medio de la metolodogía TDD, en el cual se lleva a cabo la separación de módulos de la app con base en la arquitectura MVVM-Clean, usando como base de datos Room, así como una variante con Realm. [Enlace](https://github.com/cmg-dev-mx/udemy-courses/tree/master/Clean/ShellNotesApp)
+
 # Kotlin
 
 ## Básicos de corrutinas
