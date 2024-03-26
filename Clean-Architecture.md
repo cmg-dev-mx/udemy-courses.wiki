@@ -1,6 +1,6 @@
 La arquitectura limpia (clean architecture) es una manera de organizar un projecto para que sea más fácil de mantener y escalar. La idea principal es que cada componente solamente un asunto del cual ocuparse. El proyecto se encuentra estructurado en capas de dependencia, y la implementación de cada capa depende de capas abstractas.
 
-![Diagrama de arquitectura CLEAN](https://xurxodev.com/content/images/2016/07/CleanArchitecture-8b00a9d7e2543fa9ca76b81b05066629.jpg)
+![Diagrama de arquitectura CLEAN](https://xurxodev.com/content/images/2016/07/CleanArchitecture-8b00a9d7e2543fa9ca76b81b05066629.jpg "Arquitectura CLEAN")
 
 # Ventajas
 
